@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levin Global — Document Clearing Services LLC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ═══════════════════════════════════════════
+       BRAND DNA — CSS CUSTOM PROPERTIES
+    ═══════════════════════════════════════════ */
+    :root {
+      /* Colours */
+      --navy:          #1B2D6B;
+      --navy-light:    #243a8a;
+      --orange:        #F47B20;
+      --orange-light:  #FF9A4D;
+      --dark:          #111827;
+      --neutral-light: #FAFAF8;
+      --neutral-mid:   #F0F0ED;
+      --neutral-text:  #4A4A5A;
+      --neutral-muted: #8E8E9E;
+      --neutral-border:#E2E2DE;
+      --white:         #FFFFFF;
+
+      /* Typography */
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body:    'Inter', sans-serif;
+
+      /* Radii */
+      --radius:        12px;
+      --radius-sm:     8px;
+      --radius-pill:   100px;
+
+      /* Shadows */
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.16);
+
+      /* Motion */
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --t-fast:  250ms;
+      --t-base:  400ms;
+      --t-slow:  600ms;
+    }
+
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--neutral-light);
+      color: var(--neutral-text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ═══════════════════════════════════════════
+       SIGNATURE MOTIF — HALFTONE DOT PATTERN
+       Derived from logo globe, 4% opacity max
+    ═══════════════════════════════════════════ */
+    .halftone {
+      position: relative;
+      overflow: hidden;
+    }
+    .halftone::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(27,45,107,0.18) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .halftone > * { position: relative; z-index: 1; }
+
+    /* Halftone variant for light sections (orange-tinted dots) */
+    .halftone-warm::before {
+      background-image:
+        radial-gradient(circle, rgba(244,123,32,0.10) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+
+    /* ═══════════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════════ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    .section-pad { padding: 96px 0; }
+
+    /* ═══════════════════════════════════════════
+       TYPOGRAPHY SYSTEM
+    ═══════════════════════════════════════════ */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--neutral-muted);
+      max-width: 520px;
+    }
+
+    /* ═══════════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      transition: transform var(--t-fast) var(--ease),
+                  box-shadow var(--t-fast) var(--ease),
+                  background var(--t-fast) var(--ease);
+      text-decoration: none;
+    }
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+    }
+    .btn-orange:hover {
+      background: var(--orange-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(244,123,32,0.38);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.45);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.18);
+      border-color: rgba(255,255,255,0.8);
+    }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-navy:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(27,45,107,0.30);
+    }
+
+    /* ═══════════════════════════════════════════
+       SCROLL FADE-UP ANIMATIONS
+    ═══════════════════════════════════════════ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity var(--t-base) var(--ease),
+                  transform var(--t-base) var(--ease);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+    .delay-4 { transition-delay: 0.32s; }
+    .delay-5 { transition-delay: 0.40s; }
+    .delay-6 { transition-delay: 0.48s; }
+
+    /* ═══════════════════════════════════════════
+       NAVBAR
+    ═══════════════════════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 22px 0;
+      transition:
+        background var(--t-slow) var(--ease),
+        padding var(--t-base) var(--ease),
+        box-shadow var(--t-base) var(--ease);
+    }
+    .navbar.scrolled {
+      background: var(--dark);
+      padding: 14px 0;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.25);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ── Logo ── */
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo-svg { width: 46px; height: 46px; flex-shrink: 0; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-name {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+    .logo-sub {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.03em;
+      margin-top: 3px;
+    }
+
+    /* ── Nav Links ── */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.82);
+      position: relative;
+      transition: color var(--t-fast);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 1.5px;
+      background: var(--orange);
+      transition: width var(--t-fast) var(--ease);
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── Hamburger ── */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+    /* ── Mobile Menu ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff;
+      transition: color var(--t-fast);
+    }
+    .mobile-menu a:hover { color: var(--orange); }
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none; border: none;
+      color: #fff; font-size: 30px;
+      cursor: pointer;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO CAROUSEL
+    ═══════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 720px;
+      overflow: hidden;
+    }
+
+    /* Slides */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.4s var(--ease);
+    }
+    .hero-slide.active { opacity: 1; }
+
+    .hero-slide-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      transition: transform 7s ease-out;
+    }
+    .hero-slide.active .hero-slide-bg { transform: scale(1); }
+
+    /* Navy gradient overlay — keeps product (text+CTA) as hero */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          105deg,
+          rgba(17,24,39,0.78) 0%,
+          rgba(27,45,107,0.55) 50%,
+          rgba(17,24,39,0.30) 100%
+        );
+    }
+
+    /* Orange atmospheric glow top-left */
+    .hero-glow {
+      position: absolute;
+      top: -120px; left: -80px;
+      width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(244,123,32,0.18) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    /* Hero content */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .hero-text { max-width: 700px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244,123,32,0.12);
+      border: 1px solid rgba(244,123,32,0.35);
+      color: #ffb472;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 28px;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: badge-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes badge-pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:0.4; transform:scale(1.5); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.8vw, 80px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.07;
+      margin-bottom: 22px;
+      letter-spacing: -0.025em;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    .hero-sub {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 540px;
+    }
+
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    /* Slide indicators */
+    .hero-dots {
+      position: absolute;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    .hero-dot {
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.35);
+      border: none;
+      cursor: pointer;
+      width: 6px;
+      transition: all var(--t-base) var(--ease);
+    }
+    .hero-dot.active {
+      background: var(--orange);
+      width: 32px;
+    }
+
+    /* Arrow controls */
+    .hero-arrows {
+      position: absolute;
+      top: 50%; left: 0; right: 0;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .hero-arrow {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: all;
+      transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+      backdrop-filter: blur(6px);
+    }
+    .hero-arrow:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      transform: scale(1.08);
+    }
+
+    /* Progress bar */
+    .hero-progress {
+      position: absolute;
+      bottom: 0; left: 0;
+      height: 3px;
+      background: var(--orange);
+      z-index: 10;
+      width: 0%;
+    }
+    .hero-progress.animating {
+      animation: hero-prog 5s linear forwards;
+    }
+    @keyframes hero-prog {
+      from { width: 0%; }
+      to   { width: 100%; }
+    }
+
+    /* ═══════════════════════════════════════════
+       STATS STRIP
+    ═══════════════════════════════════════════ */
+    .stats-strip {
+      background: var(--neutral-light);
+      padding: 70px 0;
+      border-top: 1px solid var(--neutral-border);
+      border-bottom: 1px solid var(--neutral-border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 0 24px;
+      border-right: 1px solid var(--neutral-border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 50px;
+      font-weight: 800;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+    }
+    .stat-label {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--neutral-text);
+      line-height: 1.5;
+      max-width: 160px;
+      margin: 0 auto;
+    }
+
+    /* ═══════════════════════════════════════════
+       SERVICES SECTION
+    ═══════════════════════════════════════════ */
+    .services-section {
+      padding: 96px 0;
+      background: var(--neutral-light);
+    }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .services-header-left { max-width: 560px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    /* Gradient image card — Atlys style */
+    .service-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 340px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sc-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.65s var(--ease);
+    }
+    .service-card:hover .sc-bg { transform: scale(1.07); }
+
+    .sc-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(17,24,39,0.92) 0%,
+        rgba(17,24,39,0.40) 55%,
+        rgba(27,45,107,0.10) 100%
+      );
+      transition: background 0.35s ease;
+    }
+    .service-card:hover .sc-overlay {
+      background: linear-gradient(
+        to top,
+        rgba(27,45,107,0.95) 0%,
+        rgba(27,45,107,0.55) 55%,
+        rgba(27,45,107,0.20) 100%
+      );
+    }
+
+    /* Orange accent left-border reveal */
+    .sc-accent {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--orange-light), var(--orange));
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.32s var(--ease);
+      border-radius: 0 0 0 var(--radius);
+    }
+    .service-card:hover .sc-accent { transform: scaleY(1); }
+
+    .sc-body {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 26px 26px;
+    }
+    .sc-icon {
+      width: 42px; height: 42px;
+      background: rgba(244,123,32,0.18);
+      border: 1px solid rgba(244,123,32,0.38);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+    .sc-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .sc-desc {
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    .sc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .service-card:hover .sc-link { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════════════════
+       HOW IT WORKS
+    ═══════════════════════════════════════════ */
+    .how-section {
+      padding: 96px 0;
+      background: var(--neutral-mid);
+    }
+    .how-header { text-align: center; margin-bottom: 72px; }
+    .how-header .section-subtitle { margin: 0 auto; }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr 56px 1fr;
+      align-items: start;
+      gap: 0;
+    }
+    .how-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 32px;
+    }
+    .how-connector-line {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(to right, var(--orange), rgba(27,45,107,0.25));
+      opacity: 0.5;
+    }
+    .how-step { text-align: center; padding: 0 8px; }
+
+    .how-step-num {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--orange);
+      background: rgba(244,123,32,0.1);
+      border: 1px solid rgba(244,123,32,0.25);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+    }
+    .how-step-icon-wrap {
+      width: 68px; height: 68px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--neutral-border);
+      font-size: 26px;
+      color: var(--navy);
+      position: relative;
+      z-index: 1;
+      transition: border-color var(--t-fast), transform var(--t-fast);
+    }
+    .how-step:hover .how-step-icon-wrap {
+      border-color: var(--orange);
+      transform: scale(1.06);
+    }
+    .how-step-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .how-step-desc {
+      font-size: 15px;
+      color: var(--neutral-muted);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════════════
+       TESTIMONIALS — LARGE QUOTE SPOTLIGHT
+    ═══════════════════════════════════════════ */
+    .testimonials-section {
+      padding: 96px 0;
+      background: var(--neutral-light);
+    }
+    .testi-header { text-align: center; margin-bottom: 72px; }
+
+    .testi-spotlight {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .testi-quote-mark {
+      font-family: Georgia, serif;
+      font-size: 160px;
+      line-height: 0.55;
+      color: var(--orange);
+      opacity: 0.13;
+      display: block;
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .testi-item {
+      display: none;
+    }
+    .testi-item.active {
+      display: block;
+      animation: testi-in 0.55s var(--ease) both;
+    }
+    @keyframes testi-in {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .testi-text {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2.6vw, 28px);
+      font-weight: 500;
+      color: var(--navy);
+      line-height: 1.55;
+      font-style: italic;
+      margin-bottom: 36px;
+    }
+    .testi-stars {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 22px;
+      color: var(--orange);
+      font-size: 17px;
+    }
+    .testi-author {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .testi-role {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--neutral-muted);
+      margin-top: 5px;
+    }
+
+    /* Testimonial nav */
+    .testi-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 56px;
+    }
+    .testi-arrow {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--neutral-border);
+      background: #fff;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--t-fast), color var(--t-fast), box-shadow var(--t-fast);
+    }
+    .testi-arrow:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      box-shadow: 0 4px 16px rgba(244,123,32,0.18);
+    }
+    .testi-dots { display: flex; gap: 8px; align-items: center; }
+    .testi-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--neutral-border);
+      border: none;
+      cursor: pointer;
+      transition: all var(--t-base) var(--ease);
+    }
+    .testi-dot.active {
+      background: var(--orange);
+      transform: scale(1.35);
+    }
+
+    /* ═══════════════════════════════════════════
+       FAQ — ACCORDION
+    ═══════════════════════════════════════════ */
+    .faq-section {
+      padding: 96px 0;
+      background: var(--neutral-mid);
+    }
+    .faq-header { text-align: center; margin-bottom: 60px; }
+
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid var(--neutral-border);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .faq-item:hover { box-shadow: var(--shadow-sm); }
+    .faq-item.open {
+      border-color: rgba(244,123,32,0.30);
+      box-shadow: var(--shadow-md);
+    }
+
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      cursor: pointer;
+      user-select: none;
+      gap: 16px;
+    }
+    .faq-q-text {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .faq-toggle {
+      width: 34px; height: 34px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      background: var(--neutral-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--orange);
+      font-size: 14px;
+      transition: background 0.3s ease, transform 0.35s ease, color 0.3s ease;
+    }
+    .faq-item.open .faq-toggle {
+      background: var(--orange);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s ease;
+    }
+    .faq-item.open .faq-a { max-height: 220px; }
+    .faq-a-inner {
+      padding: 0 24px 22px;
+      border-top: 1px solid var(--neutral-border);
+      padding-top: 18px;
+      font-size: 15px;
+      color: var(--neutral-text);
+      line-height: 1.72;
+    }
+
+    /* ═══════════════════════════════════════════
+       FREE CONSULTATION CTA
+    ═══════════════════════════════════════════ */
+    .cta-section {
+      padding: 108px 0;
+      background: var(--navy);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Halftone on CTA — white dots */
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+    /* Ambient orange glow */
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -140px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(244,123,32,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-section h2 {
+      font-size: clamp(30px, 4.2vw, 56px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 20px;
+      letter-spacing: -0.025em;
+    }
+    .cta-section h2 em {
+      font-style: normal;
+      color: var(--orange);
+    }
+    .cta-section p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.70);
+      margin-bottom: 44px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.65;
+    }
+    .cta-trust {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+    .cta-trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 500;
+    }
+    .cta-trust-item i { color: var(--orange); font-size: 14px; }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .footer {
+      background: var(--dark);
+      padding: 80px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.6fr;
+      gap: 52px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      color: rgba(255,255,255,0.48);
+      line-height: 1.7;
+      margin-top: 18px;
+      margin-bottom: 28px;
+      max-width: 270px;
+    }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.55);
+      font-size: 14px;
+      text-decoration: none;
+      transition: border-color var(--t-fast), color var(--t-fast), background var(--t-fast);
+    }
+    .footer-social-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: rgba(244,123,32,0.08);
+    }
+
+    .footer-col-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.50);
+      transition: color var(--t-fast);
+    }
+    .footer-links a:hover { color: var(--orange); }
+
+    .footer-contact-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .footer-contact-icon {
+      color: var(--orange);
+      font-size: 14px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      width: 16px;
+    }
+    .footer-contact-info {
+      font-size: 14px;
+      color: rgba(255,255,255,0.52);
+      line-height: 1.55;
+    }
+    .footer-contact-info strong {
+      display: block;
+      color: rgba(255,255,255,0.82);
+      font-weight: 600;
+      margin-bottom: 2px;
+      font-size: 13px;
+    }
+
+    .footer-bottom {
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.30); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.30);
+      transition: color var(--t-fast);
+    }
+    .footer-legal a:hover { color: var(--orange); }
+
+    /* ═══════════════════════════════════════════
+       WHATSAPP FLOATING BUTTON
+    ═══════════════════════════════════════════ */
+    .wa-btn {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      z-index: 900;
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(37,211,102,0.42);
+      animation: wa-glow 2.8s ease-in-out infinite;
+      transition: transform var(--t-fast);
+    }
+    .wa-btn:hover { transform: scale(1.12); }
+    @keyframes wa-glow {
+      0%,100% { box-shadow: 0 4px 18px rgba(37,211,102,0.40); }
+      50%      { box-shadow: 0 4px 36px rgba(37,211,102,0.70), 0 0 0 10px rgba(37,211,102,0.10); }
+    }
+    .wa-tooltip {
+      position: absolute;
+      right: 70px;
+      background: var(--dark);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      box-shadow: var(--shadow-md);
+    }
+    .wa-tooltip::after {
+      content: '';
+      position: absolute;
+      right: -6px; top: 50%;
+      transform: translateY(-50%);
+      border: 6px solid transparent;
+      border-left-color: var(--dark);
+      border-right: 0;
+    }
+    .wa-btn:hover .wa-tooltip { opacity: 1; }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .navbar .btn { display: none; }
+      .hamburger { display: flex; }
+      .hero-title { font-size: 36px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--neutral-border); padding: 24px; }
+      .stat-item:nth-child(odd) { border-right: 1px solid var(--neutral-border); }
+      .stat-item:nth-last-child(-n+2) { border-bottom: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .how-grid { grid-template-columns: 1fr; }
+      .how-connector { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .container { padding: 0 18px; }
+      .hero-title { font-size: 30px; }
+      .hero-sub { font-size: 15px; }
+      .testi-text { font-size: 18px; }
+      .hero-arrows { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       MOBILE MENU
+  ═══════════════════════════════════════════ -->
+  <nav class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+    <button class="mobile-close" id="mobileClose" aria-label="Close menu">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a href="levin-global.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+    <a href="blog.html">Blog</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html" class="btn btn-orange" style="font-size:16px;padding:14px 32px;">Free Consultation</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="container">
+      <div class="navbar-inner">
+
+        <!-- Logo -->
+        <a href="#" class="logo" aria-label="Levin Global Home">
+          <!-- SVG Globe — halftone dot sphere derived from brand logo -->
+          <svg class="logo-svg" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="globeGrad" cx="40%" cy="28%" r="65%">
+                <stop offset="0%" stop-color="#FFB347"/>
+                <stop offset="45%" stop-color="#F47B20"/>
+                <stop offset="100%" stop-color="#C0392B"/>
+              </radialGradient>
+              <clipPath id="globeClip">
+                <circle cx="23" cy="23" r="20"/>
+              </clipPath>
+            </defs>
+            <!-- Dot halftone grid clipped to circle -->
+            <g clip-path="url(#globeClip)">
+              <!-- Row 1 -->
+              <circle cx="10" cy="8"  r="1.8" fill="url(#globeGrad)" opacity="0.5"/>
+              <circle cx="16" cy="6"  r="2.0" fill="url(#globeGrad)" opacity="0.6"/>
+              <circle cx="23" cy="5"  r="2.2" fill="url(#globeGrad)" opacity="0.7"/>
+              <circle cx="30" cy="6"  r="2.0" fill="url(#globeGrad)" opacity="0.6"/>
+              <circle cx="36" cy="8"  r="1.8" fill="url(#globeGrad)" opacity="0.5"/>
+              <!-- Row 2 -->
+              <circle cx="6"  cy="14" r="1.9" fill="url(#globeGrad)" opacity="0.55"/>
+              <circle cx="13" cy="12" r="2.3" fill="url(#globeGrad)" opacity="0.70"/>
+              <circle cx="20" cy="11" r="2.5" fill="url(#globeGrad)" opacity="0.80"/>
+              <circle cx="27" cy="11" r="2.5" fill="url(#globeGrad)" opacity="0.80"/>
+              <circle cx="34" cy="12" r="2.3" fill="url(#globeGrad)" opacity="0.70"/>
+              <circle cx="40" cy="14" r="1.9" fill="url(#globeGrad)" opacity="0.55"/>
+              <!-- Row 3 (equator) -->
+              <circle cx="4"  cy="21" r="1.8" fill="url(#globeGrad)" opacity="0.5"/>
+              <circle cx="11" cy="19" r="2.4" fill="url(#globeGrad)" opacity="0.75"/>
+              <circle cx="18" cy="18" r="2.7" fill="url(#globeGrad)" opacity="0.88"/>
+              <circle cx="25" cy="17" r="2.9" fill="url(#globeGrad)" opacity="0.95"/>
+              <circle cx="32" cy="18" r="2.7" fill="url(#globeGrad)" opacity="0.88"/>
+              <circle cx="39" cy="19" r="2.4" fill="url(#globeGrad)" opacity="0.75"/>
+              <circle cx="43" cy="23" r="1.8" fill="url(#globeGrad)" opacity="0.5"/>
+              <!-- Row 4 -->
+              <circle cx="5"  cy="28" r="1.8" fill="url(#globeGrad)" opacity="0.5"/>
+              <circle cx="12" cy="26" r="2.4" fill="url(#globeGrad)" opacity="0.72"/>
+              <circle cx="19" cy="25" r="2.7" fill="url(#globeGrad)" opacity="0.84"/>
+              <circle cx="26" cy="24" r="2.9" fill="url(#globeGrad)" opacity="0.90"/>
+              <circle cx="33" cy="25" r="2.6" fill="url(#globeGrad)" opacity="0.78"/>
+              <circle cx="40" cy="26" r="2.2" fill="url(#globeGrad)" opacity="0.62"/>
+              <!-- Row 5 -->
+              <circle cx="8"  cy="33" r="1.9" fill="url(#globeGrad)" opacity="0.48"/>
+              <circle cx="15" cy="32" r="2.3" fill="url(#globeGrad)" opacity="0.65"/>
+              <circle cx="22" cy="31" r="2.5" fill="url(#globeGrad)" opacity="0.75"/>
+              <circle cx="29" cy="31" r="2.4" fill="url(#globeGrad)" opacity="0.70"/>
+              <circle cx="36" cy="32" r="2.1" fill="url(#globeGrad)" opacity="0.58"/>
+              <!-- Row 6 (bottom) -->
+              <circle cx="12" cy="38" r="1.8" fill="url(#globeGrad)" opacity="0.40"/>
+              <circle cx="19" cy="37" r="2.1" fill="url(#globeGrad)" opacity="0.52"/>
+              <circle cx="26" cy="37" r="2.2" fill="url(#globeGrad)" opacity="0.55"/>
+              <circle cx="33" cy="38" r="1.9" fill="url(#globeGrad)" opacity="0.42"/>
+              <!-- Row 7 -->
+              <circle cx="17" cy="42" r="1.6" fill="url(#globeGrad)" opacity="0.30"/>
+              <circle cx="23" cy="42" r="1.8" fill="url(#globeGrad)" opacity="0.35"/>
+              <circle cx="30" cy="42" r="1.6" fill="url(#globeGrad)" opacity="0.28"/>
+            </g>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-name">Levin Global</span>
+            <span class="logo-sub">Document Clearing Services LLC</span>
+          </div>
+        </a>
+
+        <!-- Nav Links -->
+        <ul class="nav-links" role="list">
+          <li><a href="levin-global.html" class="active">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+
+        <!-- CTA + Hamburger -->
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="#" class="btn btn-orange">Free Consultation <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       HERO CAROUSEL
+  ═══════════════════════════════════════════ -->
+  <section class="hero" aria-label="Hero banner" role="region">
+
+    <!-- Slide 1 — Golden Visa -->
+    <div class="hero-slide active" data-index="0">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1920&q=85&auto=format&fit=crop');"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="container">
+          <div class="hero-text">
+            <div class="hero-badge"><span class="badge-dot"></span> Golden Visa Program</div>
+            <h1 class="hero-title">Your<br><em>Golden Visa</em><br>Journey Starts Here</h1>
+            <p class="hero-sub">Fast-tracked residency solutions for investors, entrepreneurs, and families. We handle every step so you can focus on what matters.</p>
+            <div class="hero-ctas">
+              <a href="#" class="btn btn-orange">Apply Now <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+              <a href="#" class="btn btn-ghost">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 — International Attestation -->
+    <div class="hero-slide" data-index="1">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&q=85&auto=format&fit=crop');"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="container">
+          <div class="hero-text">
+            <div class="hero-badge"><span class="badge-dot"></span> International Attestation</div>
+            <h1 class="hero-title">Globally<br><em>Recognised</em><br>Attestation Services</h1>
+            <p class="hero-sub">Certified document attestation across 30+ countries. Precision processing, government compliance, and complete transparency — every time.</p>
+            <div class="hero-ctas">
+              <a href="#" class="btn btn-orange">Get Attested <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+              <a href="#" class="btn btn-ghost">View Services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 — E-Visa -->
+    <div class="hero-slide" data-index="2">
+      <div class="hero-slide-bg" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=85&auto=format&fit=crop');"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="container">
+          <div class="hero-text">
+            <div class="hero-badge"><span class="badge-dot"></span> E-Visa Processing</div>
+            <h1 class="hero-title">E-Visa<br>Processing Made<br><em>Effortless</em></h1>
+            <p class="hero-sub">Fast, reliable e-visa services for 30+ destinations worldwide. Submit once, travel with confidence. We manage the complexity so you don't have to.</p>
+            <div class="hero-ctas">
+              <a href="#" class="btn btn-orange">Check Eligibility <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i></a>
+              <a href="#" class="btn btn-ghost">Explore Countries</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="hero-arrows" role="group" aria-label="Carousel controls">
+      <button class="hero-arrow" id="heroPrev" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="hero-arrow" id="heroNext" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="hero-dots" role="tablist" aria-label="Slide indicators">
+      <button class="hero-dot active" role="tab" aria-selected="true"  aria-label="Slide 1"></button>
+      <button class="hero-dot"        role="tab" aria-selected="false" aria-label="Slide 2"></button>
+      <button class="hero-dot"        role="tab" aria-selected="false" aria-label="Slide 3"></button>
+    </div>
+    <div class="hero-progress" id="heroProgress"></div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STATS STRIP
+  ═══════════════════════════════════════════ -->
+  <section class="stats-strip" aria-label="Key statistics">
+    <div class="container">
+      <div class="stats-grid">
+
+        <div class="stat-item fade-up">
+          <div class="stat-number" data-target="1000000" data-suffix="M+">0</div>
+          <div class="stat-label">Applications Successfully Processed</div>
+        </div>
+
+        <div class="stat-item fade-up delay-1">
+          <div class="stat-number" data-target="45" data-suffix="+">0</div>
+          <div class="stat-label">Specialised Services Available</div>
+        </div>
+
+        <div class="stat-item fade-up delay-2">
+          <div class="stat-number" data-target="3" data-suffix="">0</div>
+          <div class="stat-label">Countries with Active Presence</div>
+        </div>
+
+        <div class="stat-item fade-up delay-3">
+          <div class="stat-number" data-target="30" data-suffix="+">0</div>
+          <div class="stat-label">Countries with Attestation Reach</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SERVICES SECTION
+  ═══════════════════════════════════════════ -->
+  <section class="services-section" aria-labelledby="services-heading">
+    <div class="container">
+
+      <div class="services-header">
+        <div class="services-header-left fade-up">
+          <span class="section-label">What We Do</span>
+          <h2 class="section-title" id="services-heading">End-to-End Document<br>Solutions That Deliver</h2>
+          <p class="section-subtitle">From residency visas to international attestation — 45+ specialised services, handled with precision and genuine care.</p>
+        </div>
+        <a href="#" class="btn btn-navy fade-up delay-2" style="white-space:nowrap;">
+          All Services <i class="fa-solid fa-arrow-right" style="font-size:11px;"></i>
+        </a>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Card 1 — Golden Visa -->
+        <article class="service-card fade-up" tabindex="0" aria-label="Golden Visa service">
+          <div class="sc-bg" style="background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80&auto=format&fit=crop');"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-accent"></div>
+          <div class="sc-body">
+            <div class="sc-icon"><i class="fa-solid fa-star"></i></div>
+            <h3 class="sc-title">Golden Visa</h3>
+            <p class="sc-desc">UAE residency for investors, entrepreneurs, and exceptional talents. Secure your future in the UAE.</p>
+            <a href="#" class="sc-link">Learn More <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 2 — Attestation -->
+        <article class="service-card fade-up delay-1" tabindex="0" aria-label="Attestation service">
+          <div class="sc-bg" style="background-image:url('https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=900&q=80&auto=format&fit=crop');"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-accent"></div>
+          <div class="sc-body">
+            <div class="sc-icon"><i class="fa-solid fa-stamp"></i></div>
+            <h3 class="sc-title">International Attestation</h3>
+            <p class="sc-desc">Document legalisation for global use across 30+ countries. Recognised, certified, and on time.</p>
+            <a href="#" class="sc-link">Learn More <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 3 — E-Visa -->
+        <article class="service-card fade-up delay-2" tabindex="0" aria-label="E-Visa service">
+          <div class="sc-bg" style="background-image:url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=900&q=80&auto=format&fit=crop');"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-accent"></div>
+          <div class="sc-body">
+            <div class="sc-icon"><i class="fa-solid fa-passport"></i></div>
+            <h3 class="sc-title">E-Visa Processing</h3>
+            <p class="sc-desc">Fast, reliable e-visa services for 30+ destinations. Submit your documents once and travel with confidence.</p>
+            <a href="#" class="sc-link">Learn More <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 4 — Typing Services -->
+        <article class="service-card fade-up delay-3" tabindex="0" aria-label="Typing Services">
+          <div class="sc-bg" style="background-image:url('https://images.unsplash.com/photo-1517842645767-c639042777db?w=900&q=80&auto=format&fit=crop');"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-accent"></div>
+          <div class="sc-body">
+            <div class="sc-icon"><i class="fa-solid fa-file-pen"></i></div>
+            <h3 class="sc-title">Typing Services</h3>
+            <p class="sc-desc">Preparation of essential legal and labour documents with accuracy and speed you can rely on.</p>
+            <a href="#" class="sc-link">Learn More <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 5 — Insurance -->
+        <article class="service-card fade-up delay-4" tabindex="0" aria-label="Insurance service">
+          <div class="sc-bg" style="background-image:url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900&q=80&auto=format&fit=crop');"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-accent"></div>
+          <div class="sc-body">
+            <div class="sc-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="sc-title">Insurance Services</h3>
+            <p class="sc-desc">Full document protection during transit. Your most important papers, insured and tracked every step of the way.</p>
+            <a href="#" class="sc-link">Learn More <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></a>
+          </div>
+        </article>
+
+        <!-- Card 6 — Value-Added -->
+        <article class="service-card fade-up delay-5" tabindex="0" aria-label="Value-Added Services">
+          <div class="sc-bg" style="background-image:url('https://images.unsplash.com/photo-1578574577315-3fbeb0cecdc2?w=900&q=80&auto=format&fit=crop');"></div>
+          <div class="sc-overlay"></div>
+          <div class="sc-accent"></div>
+          <div class="sc-body">
+            <div class="sc-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <h3 class="sc-title">Value-Added Services</h3>
+            <p class="sc-desc">Home collection and global courier solutions — we come to you, process for you, and deliver back to you.</p>
+            <a href="#" class="sc-link">Learn More <i class="fa-solid fa-arrow-right" style="font-size:10px;"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       HOW IT WORKS
+  ═══════════════════════════════════════════ -->
+  <section class="how-section halftone-warm" aria-labelledby="how-heading">
+    <div class="container">
+
+      <div class="how-header fade-up">
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title" id="how-heading">Simple. Fast. Reliable.</h2>
+        <p class="section-subtitle">Three straightforward steps — from choosing your service to receiving your completed documents.</p>
+      </div>
+
+      <div class="how-grid">
+
+        <div class="how-step fade-up delay-1">
+          <span class="how-step-num">STEP 01</span>
+          <div class="how-step-icon-wrap">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+          <h3 class="how-step-title">Choose Your Service</h3>
+          <p class="how-step-desc">Browse our 45+ tailored services and select the one that fits your needs — or speak to our team for guidance.</p>
+        </div>
+
+        <div class="how-connector fade-up delay-2">
+          <div class="how-connector-line"></div>
+        </div>
+
+        <div class="how-step fade-up delay-3">
+          <span class="how-step-num">STEP 02</span>
+          <div class="how-step-icon-wrap">
+            <i class="fa-solid fa-file-arrow-up"></i>
+          </div>
+          <h3 class="how-step-title">Submit Your Documents</h3>
+          <p class="how-step-desc">Drop off in person, schedule a home collection, or upload digitally. We handle collection with total care.</p>
+        </div>
+
+        <div class="how-connector fade-up delay-4">
+          <div class="how-connector-line" style="background:linear-gradient(to right,rgba(27,45,107,0.25),var(--orange));"></div>
+        </div>
+
+        <div class="how-step fade-up delay-5">
+          <span class="how-step-num">STEP 03</span>
+          <div class="how-step-icon-wrap">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h3 class="how-step-title">We Handle the Rest</h3>
+          <p class="how-step-desc">Precision processing with live updates throughout. Your documents returned on time, every time.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TESTIMONIALS — LARGE QUOTE SPOTLIGHT
+  ═══════════════════════════════════════════ -->
+  <section class="testimonials-section" aria-labelledby="testi-heading">
+    <div class="container">
+
+      <div class="testi-header fade-up">
+        <span class="section-label">Client Stories</span>
+        <h2 class="section-title" id="testi-heading">What Our Clients Say</h2>
+        <p class="section-subtitle" style="margin:0 auto;">Trusted by over one million individuals and businesses across the UAE, Oman, and India.</p>
+      </div>
+
+      <div class="testi-spotlight fade-up delay-2">
+        <span class="testi-quote-mark">"</span>
+
+        <!-- Testimonial 1 -->
+        <div class="testi-item active" data-testi="0">
+          <div class="testi-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <blockquote class="testi-text">"Levin Global handled our company's entire attestation process seamlessly. What would have taken weeks was completed in days. Their team was transparent, professional, and incredibly responsive throughout."</blockquote>
+          <div class="testi-author">Ahmed Al Mansoori</div>
+          <div class="testi-role">Managing Director — Dubai, UAE</div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testi-item" data-testi="1">
+          <div class="testi-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <blockquote class="testi-text">"I got my Golden Visa approved without a single visit to any government office. The team handled every document, every follow-up, and every deadline — perfectly. Genuinely stress-free."</blockquote>
+          <div class="testi-author">Priya Sharma</div>
+          <div class="testi-role">Entrepreneur — Abu Dhabi, UAE</div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testi-item" data-testi="2">
+          <div class="testi-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <blockquote class="testi-text">"Professional, fast, and completely transparent. The best document services company in the UAE — bar none. They kept me updated at every stage and delivered exactly on time."</blockquote>
+          <div class="testi-author">James Okafor</div>
+          <div class="testi-role">Operations Manager — Sharjah, UAE</div>
+        </div>
+
+        <!-- Testimonial 4 -->
+        <div class="testi-item" data-testi="3">
+          <div class="testi-stars">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <blockquote class="testi-text">"From e-visa to full attestation, Levin Global made our entire GCC business expansion completely stress-free. They truly live up to their tagline — from paper to possibility."</blockquote>
+          <div class="testi-author">Sarah Thompson</div>
+          <div class="testi-role">CEO — Muscat, Oman</div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="testi-nav">
+          <button class="testi-arrow" id="testiPrev" aria-label="Previous testimonial"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="testi-dots">
+            <button class="testi-dot active" aria-label="Testimonial 1"></button>
+            <button class="testi-dot"        aria-label="Testimonial 2"></button>
+            <button class="testi-dot"        aria-label="Testimonial 3"></button>
+            <button class="testi-dot"        aria-label="Testimonial 4"></button>
+          </div>
+          <button class="testi-arrow" id="testiNext" aria-label="Next testimonial"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FAQ — ACCORDION
+  ═══════════════════════════════════════════ -->
+  <section class="faq-section halftone" aria-labelledby="faq-heading">
+    <div class="container">
+
+      <div class="faq-header fade-up">
+        <span class="section-label">FAQs</span>
+        <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+        <p class="section-subtitle" style="margin:0 auto;">Everything you need to know before getting started.</p>
+      </div>
+
+      <div class="faq-list" role="list">
+
+        <div class="faq-item fade-up delay-1" role="listitem">
+          <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+            <span class="faq-q-text">How long does the attestation process take?</span>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-a" role="region">
+            <div class="faq-a-inner">Standard attestation typically takes 5–10 business days depending on the document type and the issuing country. We also offer express services for urgent requirements — speak to our team for prioritised processing options.</div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up delay-2" role="listitem">
+          <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+            <span class="faq-q-text">What documents are required for a Golden Visa application?</span>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-a" role="region">
+            <div class="faq-a-inner">Requirements vary depending on your eligibility category (investor, entrepreneur, skilled professional, or family member). Generally, you will need a valid passport, proof of investment or qualifications, Emirates ID application, and medical fitness certificate. Our team will provide you with a personalised document checklist during your free consultation.</div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up delay-3" role="listitem">
+          <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+            <span class="faq-q-text">Which countries do you offer E-Visa services for?</span>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-a" role="region">
+            <div class="faq-a-inner">We process e-visas for over 30 countries across Asia, Europe, Africa, and the Americas. Popular destinations include India, Turkey, Sri Lanka, Azerbaijan, Egypt, Kenya, and more. Contact us for the full list of destinations and current processing times.</div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up delay-4" role="listitem">
+          <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+            <span class="faq-q-text">Can I track my document status in real time?</span>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-a" role="region">
+            <div class="faq-a-inner">Yes. Once your documents are submitted and processing begins, our team provides regular status updates via WhatsApp and email. You will always know exactly where your documents are in the process — no chasing required.</div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up delay-5" role="listitem">
+          <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+            <span class="faq-q-text">Do you offer home collection for document submission?</span>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-a" role="region">
+            <div class="faq-a-inner">Absolutely. Our value-added services include home and office collection across the UAE. We send a representative to collect your documents securely and return the processed originals directly to you — no need to visit our office.</div>
+          </div>
+        </div>
+
+        <div class="faq-item fade-up delay-6" role="listitem">
+          <div class="faq-q" role="button" aria-expanded="false" tabindex="0">
+            <span class="faq-q-text">What is the difference between attestation and apostille?</span>
+            <span class="faq-toggle"><i class="fa-solid fa-plus"></i></span>
+          </div>
+          <div class="faq-a" role="region">
+            <div class="faq-a-inner">Apostille is a simplified certification accepted between countries that are signatories to the Hague Convention. Attestation is a more comprehensive legalisation process required by countries (including UAE) that are not part of the Hague Convention. Our team will advise which process is needed based on your specific destination country and document type.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FREE CONSULTATION CTA
+  ═══════════════════════════════════════════ -->
+  <section class="cta-section" aria-labelledby="cta-heading">
+    <div class="container">
+      <div class="cta-inner fade-up">
+        <span class="section-label" style="color:rgba(255,255,255,0.55);">Get Started Today</span>
+        <h2 id="cta-heading">Ready to Start<br>Your <em>Journey?</em></h2>
+        <p>Talk to our experts for free. No commitment, just clarity — and a clear path forward.</p>
+        <a href="#" class="btn btn-orange" style="font-size:16px;padding:16px 36px;">
+          Book a Free Consultation <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <div class="cta-trust">
+          <div class="cta-trust-item"><i class="fa-solid fa-circle-check"></i> No commitment required</div>
+          <div class="cta-trust-item"><i class="fa-solid fa-circle-check"></i> Response within 24 hours</div>
+          <div class="cta-trust-item"><i class="fa-solid fa-circle-check"></i> 1 Million+ clients served</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div>
+          <a href="#" class="logo" style="display:inline-flex;">
+            <svg class="logo-svg" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="globeGrad2" cx="40%" cy="28%" r="65%">
+                  <stop offset="0%" stop-color="#FFB347"/>
+                  <stop offset="45%" stop-color="#F47B20"/>
+                  <stop offset="100%" stop-color="#C0392B"/>
+                </radialGradient>
+                <clipPath id="globeClip2"><circle cx="23" cy="23" r="20"/></clipPath>
+              </defs>
+              <g clip-path="url(#globeClip2)">
+                <circle cx="10" cy="8"  r="1.8" fill="url(#globeGrad2)" opacity="0.5"/>
+                <circle cx="16" cy="6"  r="2.0" fill="url(#globeGrad2)" opacity="0.6"/>
+                <circle cx="23" cy="5"  r="2.2" fill="url(#globeGrad2)" opacity="0.7"/>
+                <circle cx="30" cy="6"  r="2.0" fill="url(#globeGrad2)" opacity="0.6"/>
+                <circle cx="36" cy="8"  r="1.8" fill="url(#globeGrad2)" opacity="0.5"/>
+                <circle cx="6"  cy="14" r="1.9" fill="url(#globeGrad2)" opacity="0.55"/>
+                <circle cx="13" cy="12" r="2.3" fill="url(#globeGrad2)" opacity="0.70"/>
+                <circle cx="20" cy="11" r="2.5" fill="url(#globeGrad2)" opacity="0.80"/>
+                <circle cx="27" cy="11" r="2.5" fill="url(#globeGrad2)" opacity="0.80"/>
+                <circle cx="34" cy="12" r="2.3" fill="url(#globeGrad2)" opacity="0.70"/>
+                <circle cx="40" cy="14" r="1.9" fill="url(#globeGrad2)" opacity="0.55"/>
+                <circle cx="4"  cy="21" r="1.8" fill="url(#globeGrad2)" opacity="0.5"/>
+                <circle cx="11" cy="19" r="2.4" fill="url(#globeGrad2)" opacity="0.75"/>
+                <circle cx="18" cy="18" r="2.7" fill="url(#globeGrad2)" opacity="0.88"/>
+                <circle cx="25" cy="17" r="2.9" fill="url(#globeGrad2)" opacity="0.95"/>
+                <circle cx="32" cy="18" r="2.7" fill="url(#globeGrad2)" opacity="0.88"/>
+                <circle cx="39" cy="19" r="2.4" fill="url(#globeGrad2)" opacity="0.75"/>
+                <circle cx="43" cy="23" r="1.8" fill="url(#globeGrad2)" opacity="0.5"/>
+                <circle cx="5"  cy="28" r="1.8" fill="url(#globeGrad2)" opacity="0.5"/>
+                <circle cx="12" cy="26" r="2.4" fill="url(#globeGrad2)" opacity="0.72"/>
+                <circle cx="19" cy="25" r="2.7" fill="url(#globeGrad2)" opacity="0.84"/>
+                <circle cx="26" cy="24" r="2.9" fill="url(#globeGrad2)" opacity="0.90"/>
+                <circle cx="33" cy="25" r="2.6" fill="url(#globeGrad2)" opacity="0.78"/>
+                <circle cx="40" cy="26" r="2.2" fill="url(#globeGrad2)" opacity="0.62"/>
+                <circle cx="8"  cy="33" r="1.9" fill="url(#globeGrad2)" opacity="0.48"/>
+                <circle cx="15" cy="32" r="2.3" fill="url(#globeGrad2)" opacity="0.65"/>
+                <circle cx="22" cy="31" r="2.5" fill="url(#globeGrad2)" opacity="0.75"/>
+                <circle cx="29" cy="31" r="2.4" fill="url(#globeGrad2)" opacity="0.70"/>
+                <circle cx="36" cy="32" r="2.1" fill="url(#globeGrad2)" opacity="0.58"/>
+                <circle cx="12" cy="38" r="1.8" fill="url(#globeGrad2)" opacity="0.40"/>
+                <circle cx="19" cy="37" r="2.1" fill="url(#globeGrad2)" opacity="0.52"/>
+                <circle cx="26" cy="37" r="2.2" fill="url(#globeGrad2)" opacity="0.55"/>
+                <circle cx="33" cy="38" r="1.9" fill="url(#globeGrad2)" opacity="0.42"/>
+                <circle cx="17" cy="42" r="1.6" fill="url(#globeGrad2)" opacity="0.30"/>
+                <circle cx="23" cy="42" r="1.8" fill="url(#globeGrad2)" opacity="0.35"/>
+                <circle cx="30" cy="42" r="1.6" fill="url(#globeGrad2)" opacity="0.28"/>
+              </g>
+            </svg>
+            <div class="logo-text">
+              <span class="logo-name">Levin Global</span>
+              <span class="logo-sub">Document Clearing Services LLC</span>
+            </div>
+          </a>
+          <p class="footer-tagline">From Paper to Possibility — Every Step of the Way. Your trusted partner for documents, visas, and attestation across the UAE, Oman, and India.</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="footer-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h3 class="footer-col-title">Services</h3>
+          <ul class="footer-links">
+            <li><a href="#">Golden Visa</a></li>
+            <li><a href="#">International Attestation</a></li>
+            <li><a href="#">E-Visa Processing</a></li>
+            <li><a href="#">Typing Services</a></li>
+            <li><a href="#">Insurance Services</a></li>
+            <li><a href="#">Value-Added Services</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">UAE Services</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Free Consultation</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="footer-col-title">Contact</h3>
+          <div class="footer-contact-row">
+            <i class="fa-solid fa-phone footer-contact-icon"></i>
+            <div class="footer-contact-info">
+              <strong>Phone</strong>
+              +971 56 952 5493
+            </div>
+          </div>
+          <div class="footer-contact-row">
+            <i class="fa-solid fa-envelope footer-contact-icon"></i>
+            <div class="footer-contact-info">
+              <strong>Email</strong>
+              info@levindoc.com
+            </div>
+          </div>
+          <div class="footer-contact-row">
+            <i class="fa-solid fa-location-dot footer-contact-icon"></i>
+            <div class="footer-contact-info">
+              <strong>UAE Office</strong>
+              Dubai, United Arab Emirates
+            </div>
+          </div>
+          <div class="footer-contact-row">
+            <i class="fa-solid fa-location-dot footer-contact-icon"></i>
+            <div class="footer-contact-info">
+              <strong>Oman Office</strong>
+              Muscat, Sultanate of Oman
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2024 Levin Global Document Clearing Services LLC. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Data Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       WHATSAPP FLOATING BUTTON
+  ═══════════════════════════════════════════ -->
+  <a href="https://wa.me/971569525493" class="wa-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="wa-tooltip">Chat with us on WhatsApp</span>
+  </a>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+  (function () {
+    'use strict';
+
+    /* ── Navbar scroll behaviour ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ── Mobile menu ── */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose= document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    mobileClose.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+
+    /* ── Hero Carousel ── */
+    const slides    = document.querySelectorAll('.hero-slide');
+    const dots      = document.querySelectorAll('.hero-dot');
+    const progress  = document.getElementById('heroProgress');
+    let current     = 0;
+    let autoTimer   = null;
+
+    function goToSlide(idx) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      dots[current].setAttribute('aria-selected', 'false');
+      current = (idx + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+      dots[current].setAttribute('aria-selected', 'true');
+      // Reset progress bar
+      progress.classList.remove('animating');
+      void progress.offsetWidth; // reflow
+      progress.classList.add('animating');
+    }
+
+    function startAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => goToSlide(current + 1), 5000);
+    }
+
+    goToSlide(0);
+    startAuto();
+
+    document.getElementById('heroNext').addEventListener('click', () => { goToSlide(current + 1); startAuto(); });
+    document.getElementById('heroPrev').addEventListener('click', () => { goToSlide(current - 1); startAuto(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goToSlide(i); startAuto(); }));
+
+    // Keyboard navigation
+    document.querySelector('.hero').addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { goToSlide(current + 1); startAuto(); }
+      if (e.key === 'ArrowLeft')  { goToSlide(current - 1); startAuto(); }
+    });
+
+    /* ── Intersection Observer — Scroll Animations ── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    /* ── Stat Counters ── */
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const startTime = performance.now();
+
+      function update(now) {
+        const elapsed = Math.min(now - startTime, duration);
+        const progress = elapsed / duration;
+        // Ease out expo
+        const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const value = Math.floor(ease * target);
+
+        if (target >= 1000000) {
+          el.textContent = (value / 1000000).toFixed(1) + suffix;
+        } else {
+          el.textContent = value.toLocaleString() + suffix;
+        }
+
+        if (elapsed < duration) requestAnimationFrame(update);
+        else {
+          if (target >= 1000000) el.textContent = '1' + suffix;
+          else el.textContent = target.toLocaleString() + suffix;
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+
+    document.querySelectorAll('.stat-number[data-target]').forEach(el => counterObserver.observe(el));
+
+    /* ── Testimonials ── */
+    const testiItems = document.querySelectorAll('.testi-item');
+    const testiDots  = document.querySelectorAll('.testi-dot');
+    let testiCurrent = 0;
+
+    function goToTesti(idx) {
+      testiItems[testiCurrent].classList.remove('active');
+      testiDots[testiCurrent].classList.remove('active');
+      testiCurrent = (idx + testiItems.length) % testiItems.length;
+      testiItems[testiCurrent].classList.add('active');
+      testiDots[testiCurrent].classList.add('active');
+    }
+
+    document.getElementById('testiNext').addEventListener('click', () => goToTesti(testiCurrent + 1));
+    document.getElementById('testiPrev').addEventListener('click', () => goToTesti(testiCurrent - 1));
+    testiDots.forEach((dot, i) => dot.addEventListener('click', () => goToTesti(i)));
+
+    /* ── FAQ Accordion ── */
+    document.querySelectorAll('.faq-q').forEach(q => {
+      function toggle() {
+        const item     = q.closest('.faq-item');
+        const isOpen   = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+        // Open this one if it was closed
+        if (!isOpen) {
+          item.classList.add('open');
+          q.setAttribute('aria-expanded', 'true');
+        }
+      }
+      q.addEventListener('click', toggle);
+      q.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+
+  })();
+  </script>
+
+</body>
+</html>
